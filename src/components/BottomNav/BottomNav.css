@@ -1,0 +1,85 @@
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  background: rgba(0, 0, 0, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  z-index: 50;
+  max-width: 480px;
+  margin: 0 auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 12px;
+  min-width: 48px;
+}
+
+.nav-icon {
+  font-size: 22px;
+  color: rgba(255, 255, 255, 0.6);
+  transition: color 0.2s;
+}
+
+.nav-item.active .nav-icon {
+  color: #fff;
+}
+
+.nav-label {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.6);
+  transition: color 0.2s;
+}
+
+.nav-item.active .nav-label {
+  color: #fff;
+}
+
+.create-btn {
+  padding: 4px 0;
+}
+
+.create-icon {
+  width: 44px;
+  height: 28px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: #fff;
+  position: relative;
+  background: var(--accent);
+}
+
+.create-icon::before,
+.create-icon::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  z-index: -1;
+}
+
+.create-icon::before {
+  background: #25f4ee;
+  left: -3px;
+}
+
+.create-icon::after {
+  background: #fe2c55;
+  right: -3px;
+}

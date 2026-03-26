@@ -1,0 +1,158 @@
+.upload-page {
+  min-height: 100vh;
+  background: #0a0a0a;
+  color: #fff;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.upload-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border-bottom: 1px solid #222;
+}
+
+.upload-header h2 {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.upload-content {
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.upload-video-area {
+  border: 2px dashed #333;
+  border-radius: 12px;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.upload-video-area:hover {
+  border-color: var(--accent);
+}
+
+.upload-icon {
+  font-size: 48px;
+  color: var(--accent);
+}
+
+.upload-text {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.upload-subtext {
+  font-size: 13px;
+  color: #666;
+}
+
+.upload-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.form-select {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 12px;
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+  appearance: none;
+}
+
+.form-textarea {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 12px;
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+  resize: none;
+  font-family: inherit;
+}
+
+.form-textarea:focus,
+.form-select:focus {
+  border-color: var(--accent);
+}
+
+.char-count {
+  font-size: 12px;
+  color: #666;
+  text-align: right;
+  margin-top: -8px;
+}
+
+.category-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.category-chip {
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid #333;
+  background: #1a1a1a;
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.category-chip.selected {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.post-btn {
+  margin-top: 8px;
+  padding: 14px;
+  border-radius: 8px;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.post-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.post-btn:not(:disabled):hover {
+  opacity: 0.9;
+}

@@ -1,0 +1,13 @@
+.video-feed {
+  height: 100dvh;
+  height: 100vh;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.video-feed::-webkit-scrollbar {
+  display: none;
+}
