@@ -1,0 +1,18 @@
+{
+  "name": "Localish - Discover Local Businesses",
+  "short_name": "Localish",
+  "description": "Watch, discover, and support local businesses through short video campaigns",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0D0D1A",
+  "theme_color": "#FF6B35",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

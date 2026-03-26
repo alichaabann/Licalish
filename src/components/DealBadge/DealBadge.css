@@ -1,0 +1,51 @@
+.deal-badge {
+  position: absolute;
+  top: 56px;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  z-index: 4;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: dealPulse 2s ease-in-out infinite;
+  letter-spacing: 0.3px;
+}
+
+@keyframes dealPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+.deal-icon {
+  font-size: 11px;
+  display: flex;
+}
+
+.deal-discount {
+  background: rgba(255, 107, 53, 0.2);
+  color: #FF8F5E;
+  border: 1px solid rgba(255, 107, 53, 0.3);
+}
+
+.deal-offer {
+  background: rgba(247, 201, 72, 0.2);
+  color: #F7C948;
+  border: 1px solid rgba(247, 201, 72, 0.3);
+}
+
+.deal-event {
+  background: rgba(46, 196, 182, 0.2);
+  color: #2EC4B6;
+  border: 1px solid rgba(46, 196, 182, 0.3);
+}
+
+.deal-new {
+  background: rgba(255, 107, 107, 0.2);
+  color: #FF6B6B;
+  border: 1px solid rgba(255, 107, 107, 0.3);
+}

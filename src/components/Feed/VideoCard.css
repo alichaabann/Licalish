@@ -5,16 +5,76 @@
   position: relative;
   scroll-snap-align: start;
   overflow: hidden;
-  background: #000;
+  background: var(--bg-primary);
 }
 
-.video-gradient-overlay {
+.video-top-gradient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: linear-gradient(to bottom, rgba(13, 13, 26, 0.7), transparent);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.video-bottom-gradient {
   position: absolute;
   bottom: 0;
   left: 0;
   right: 0;
-  height: 300px;
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.6));
+  height: 350px;
+  background: linear-gradient(
+    to top,
+    rgba(13, 13, 26, 0.95) 0%,
+    rgba(13, 13, 26, 0.6) 40%,
+    transparent 100%
+  );
   pointer-events: none;
   z-index: 2;
+}
+
+.video-header {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  z-index: 4;
+  padding: 8px 0;
+}
+
+.header-label {
+  font-size: 15px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: color 0.2s;
+  letter-spacing: 0.3px;
+}
+
+.header-label.active {
+  color: #fff;
+  position: relative;
+}
+
+.header-label.active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 3px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+.header-divider {
+  color: rgba(255, 255, 255, 0.2);
+  font-weight: 300;
 }

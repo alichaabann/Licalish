@@ -37,8 +37,9 @@ export default function ActionBar({
         <motion.div
           key={isLiked ? 'liked' : 'not-liked'}
           initial={{ scale: 1 }}
-          animate={{ scale: [1, 1.3, 1] }}
+          animate={{ scale: [1, 1.4, 1] }}
           transition={{ duration: 0.3 }}
+          className="action-icon-wrap"
         >
           {isLiked ? (
             <FaHeart className="action-icon liked" />
@@ -50,21 +51,27 @@ export default function ActionBar({
       </button>
 
       <button className="action-btn" onClick={onComment}>
-        <FaCommentDots className="action-icon" />
+        <div className="action-icon-wrap">
+          <FaCommentDots className="action-icon" />
+        </div>
         <span className="action-count">{formatCount(comments)}</span>
       </button>
 
       <button className="action-btn" onClick={onShare}>
-        <FaShare className="action-icon" />
+        <div className="action-icon-wrap">
+          <FaShare className="action-icon" />
+        </div>
         <span className="action-count">{formatCount(shares)}</span>
       </button>
 
       <button className="action-btn" onClick={() => setIsBookmarked(!isBookmarked)}>
-        {isBookmarked ? (
-          <FaBookmark className="action-icon bookmarked" />
-        ) : (
-          <FaRegBookmark className="action-icon" />
-        )}
+        <div className="action-icon-wrap">
+          {isBookmarked ? (
+            <FaBookmark className="action-icon bookmarked" />
+          ) : (
+            <FaRegBookmark className="action-icon" />
+          )}
+        </div>
         <span className="action-count">Save</span>
       </button>
     </div>

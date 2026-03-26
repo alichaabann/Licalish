@@ -1,7 +1,7 @@
 .upload-page {
   min-height: 100vh;
-  background: #0a0a0a;
-  color: #fff;
+  background: var(--bg-primary);
+  color: var(--text-primary);
   max-width: 480px;
   margin: 0 auto;
 }
@@ -11,18 +11,18 @@
   align-items: center;
   justify-content: space-between;
   padding: 16px;
-  border-bottom: 1px solid #222;
+  border-bottom: 1px solid var(--border);
 }
 
 .upload-header h2 {
   font-size: 17px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .back-btn {
   background: none;
   border: none;
-  color: #fff;
+  color: var(--text-primary);
   font-size: 20px;
   cursor: pointer;
   padding: 4px;
@@ -30,14 +30,15 @@
 
 .upload-content {
   padding: 20px 16px;
+  padding-bottom: 80px;
   display: flex;
   flex-direction: column;
   gap: 24px;
 }
 
 .upload-video-area {
-  border: 2px dashed #333;
-  border-radius: 12px;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-lg);
   padding: 40px 20px;
   display: flex;
   flex-direction: column;
@@ -63,7 +64,7 @@
 
 .upload-subtext {
   font-size: 13px;
-  color: #666;
+  color: var(--text-muted);
 }
 
 .upload-form {
@@ -75,30 +76,32 @@
 .form-label {
   font-size: 14px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--text-secondary);
 }
 
 .form-select {
-  background: #1a1a1a;
-  border: 1px solid #333;
-  border-radius: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
   padding: 12px;
-  color: #fff;
+  color: var(--text-primary);
   font-size: 14px;
   outline: none;
   appearance: none;
+  transition: border-color 0.2s;
 }
 
 .form-textarea {
-  background: #1a1a1a;
-  border: 1px solid #333;
-  border-radius: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
   padding: 12px;
-  color: #fff;
+  color: var(--text-primary);
   font-size: 14px;
   outline: none;
   resize: none;
   font-family: inherit;
+  transition: border-color 0.2s;
 }
 
 .form-textarea:focus,
@@ -106,9 +109,13 @@
   border-color: var(--accent);
 }
 
+.form-textarea::placeholder {
+  color: var(--text-muted);
+}
+
 .char-count {
   font-size: 12px;
-  color: #666;
+  color: var(--text-muted);
   text-align: right;
   margin-top: -8px;
 }
@@ -121,10 +128,10 @@
 
 .category-chip {
   padding: 8px 16px;
-  border-radius: 20px;
-  border: 1px solid #333;
-  background: #1a1a1a;
-  color: #fff;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-primary);
   font-size: 13px;
   cursor: pointer;
   transition: all 0.2s;
@@ -133,26 +140,30 @@
 .category-chip.selected {
   background: var(--accent);
   border-color: var(--accent);
+  color: #fff;
 }
 
 .post-btn {
   margin-top: 8px;
-  padding: 14px;
-  border-radius: 8px;
+  padding: 15px;
+  border-radius: var(--radius-md);
   border: none;
-  background: var(--accent);
+  background: linear-gradient(135deg, var(--accent), var(--gold));
   color: #fff;
   font-size: 16px;
   font-weight: 700;
   cursor: pointer;
-  transition: opacity 0.2s;
+  transition: transform 0.2s, opacity 0.2s;
+  box-shadow: 0 6px 20px var(--accent-glow);
+  letter-spacing: 0.3px;
 }
 
 .post-btn:disabled {
-  opacity: 0.5;
+  opacity: 0.4;
   cursor: default;
+  box-shadow: none;
 }
 
-.post-btn:not(:disabled):hover {
-  opacity: 0.9;
+.post-btn:not(:disabled):active {
+  transform: scale(0.98);
 }

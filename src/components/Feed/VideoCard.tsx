@@ -6,6 +6,7 @@ import ActionBar from '../ActionBar/ActionBar';
 import BusinessInfo from '../BusinessInfo/BusinessInfo';
 import CommentDrawer from '../CommentDrawer/CommentDrawer';
 import ShareSheet from '../ShareSheet/ShareSheet';
+import DealBadge from '../DealBadge/DealBadge';
 import './VideoCard.css';
 
 interface VideoCardProps {
@@ -35,7 +36,21 @@ export default function VideoCard({ video, index, isActive }: VideoCardProps) {
         }}
       />
 
-      <div className="video-gradient-overlay" />
+      {/* Top gradient for status bar area */}
+      <div className="video-top-gradient" />
+
+      {/* Bottom gradient for text readability */}
+      <div className="video-bottom-gradient" />
+
+      {/* Localish header bar */}
+      <div className="video-header">
+        <span className="header-label active">For You</span>
+        <span className="header-divider">|</span>
+        <span className="header-label">Nearby</span>
+      </div>
+
+      {/* Deal badge - unique to Localish */}
+      {video.deal && <DealBadge deal={video.deal} />}
 
       <BusinessInfo business={business} video={video} />
 

@@ -1,9 +1,32 @@
 :root {
-  --accent: #fe2c55;
-  --bg-primary: #000;
-  --bg-secondary: #1e1e1e;
-  --text-primary: #fff;
-  --text-secondary: rgba(255, 255, 255, 0.6);
+  /* Localish Brand Colors - Warm, community, local */
+  --accent: #FF6B35;
+  --accent-light: #FF8F5E;
+  --accent-glow: rgba(255, 107, 53, 0.3);
+  --gold: #F7C948;
+  --gold-light: #FFE08A;
+  --teal: #2EC4B6;
+  --teal-dark: #1A9E93;
+  --coral: #FF6B6B;
+
+  --bg-primary: #0D0D1A;
+  --bg-secondary: #161628;
+  --bg-card: #1C1C32;
+  --bg-elevated: #242440;
+
+  --text-primary: #FAFAFA;
+  --text-secondary: rgba(250, 250, 250, 0.6);
+  --text-muted: rgba(250, 250, 250, 0.35);
+
+  --border: rgba(255, 255, 255, 0.08);
+  --border-light: rgba(255, 255, 255, 0.12);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+
+  --shadow-glow: 0 0 20px var(--accent-glow);
 }
 
 * {
@@ -16,10 +39,10 @@ html, body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: #000;
-  color: #fff;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
-    Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
@@ -42,4 +65,10 @@ button {
 
 input, textarea, select {
   font-family: inherit;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 0;
+  display: none;
 }

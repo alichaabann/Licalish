@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="pin-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FF6B35"/>
+      <stop offset="50%" style="stop-color:#F7C948"/>
+      <stop offset="100%" style="stop-color:#FF6B35"/>
+    </linearGradient>
+    <linearGradient id="play-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1B1B2F"/>
+      <stop offset="100%" style="stop-color:#2D2D44"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <!-- Location Pin Shape -->
+  <path d="M256 32C161.4 32 84 109.4 84 204c0 130 172 268 172 268s172-138 172-268C428 109.4 350.6 32 256 32z" fill="url(#pin-gradient)" filter="url(#glow)"/>
+  <!-- Inner circle -->
+  <circle cx="256" cy="196" r="100" fill="url(#play-gradient)"/>
+  <!-- Play triangle -->
+  <polygon points="232,152 232,240 304,196" fill="#F7C948"/>
+  <!-- Small signal waves -->
+  <path d="M340 120 Q365 96 340 72" fill="none" stroke="#FF6B35" stroke-width="8" stroke-linecap="round" opacity="0.7"/>
+  <path d="M358 136 Q392 104 358 56" fill="none" stroke="#F7C948" stroke-width="6" stroke-linecap="round" opacity="0.5"/>
+</svg>

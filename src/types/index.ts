@@ -4,8 +4,21 @@ export interface Business {
   handle: string;
   avatarUrl: string;
   location: string;
+  distance: string;
   verified: boolean;
+  category: BusinessCategory;
+  rating: number;
+  reviewCount: number;
 }
+
+export type BusinessCategory =
+  | 'food'
+  | 'fitness'
+  | 'beauty'
+  | 'retail'
+  | 'services'
+  | 'events'
+  | 'health';
 
 export interface VideoPost {
   id: string;
@@ -19,6 +32,19 @@ export interface VideoPost {
   shares: number;
   isLiked: boolean;
   createdAt: string;
+  deal?: DealInfo;
+  cta?: CallToAction;
+}
+
+export interface DealInfo {
+  type: 'discount' | 'offer' | 'event' | 'new';
+  label: string;
+  expiresAt?: string;
+}
+
+export interface CallToAction {
+  label: string;
+  type: 'visit' | 'book' | 'order' | 'call' | 'directions';
 }
 
 export interface Comment {

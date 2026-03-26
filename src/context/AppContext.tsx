@@ -2,7 +2,22 @@ import { createContext, useContext, useState, useCallback, type ReactNode } from
 import type { VideoPost, Comment } from '../types';
 import { initialVideos, initialComments, businesses } from '../data/mockData';
 
+type AppScreen = 'splash' | 'auth' | 'role-select' | 'shopper-setup' | 'business-setup' | 'app';
+
+interface UserData {
+  name: string;
+  email: string;
+  role?: 'shopper' | 'business';
+}
+
 interface AppContextType {
+  // Auth & Onboarding
+  screen: AppScreen;
+  setScreen: (screen: AppScreen) => void;
+  user: UserData | null;
+  setUser: (user: UserData | null) => void;
+
+  // App
   videos: VideoPost[];
   comments: Comment[];
   currentPage: string;
@@ -17,6 +32,8 @@ interface AppContextType {
 const AppContext = createContext<AppContextType | null>(null);
 
 export function AppProvider({ children }: { children: ReactNode }) {
+  const [screen, setScreen] = useState<AppScreen>('splash');
+  const [user, setUser] = useState<UserData | null>(null);
   const [videos, setVideos] = useState<VideoPost[]>(initialVideos);
   const [comments, setComments] = useState<Comment[]>(initialComments);
   const [currentPage, setCurrentPage] = useState('home');
@@ -74,6 +91,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
   return (
     <AppContext.Provider
       value={{
+        screen,
+        setScreen,
+        user,
+        setUser,
         videos,
         comments,
         currentPage,
